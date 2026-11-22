@@ -1,0 +1,2 @@
+# thecuriousmind
+thecuriousmind instagram page
