@@ -12,40 +12,41 @@ export class ImageWithText {
     constructor() {
     }
 
-    public buildCloudinaryUrl(hook: string, body: string, footer: string) {
+    public buildCloudinaryUrl(title: string, content: string, caption: string): Promise<string> {
 
         const encode = (str: string) => encodeURIComponent(str)
         //Merriweather  Roboto Mono Cinzel
-        return cloudinary.url(CLOUDINARY_BG_ID, {
+        return Promise.resolve(cloudinary.url(CLOUDINARY_BG_ID, {
             CLOUDINARY_URL: CLOUDINARY_URL,
             cloud_name: CLOUDINARY_CLOUD_NAME,
             secure: true,
             transformation: [
                 {
-                    overlay: { font_family: 'Merriweather', font_size: 55, font_weight: 'bold', letter_spacing: 1, text: encode(hook) },
+                    overlay: { font_family: 'Merriweather', font_size: 55, font_weight: 'bold', letter_spacing: 1, text: encode(title) },
                     color: '#070707',
                     gravity: 'north',
-                    width: 900,
-                    y: 180,
+                    width: 950,
+                    y: 100,
                 },
                 {
-                    overlay: { font_family: 'Roboto Mono', font_size: 70, text_align: 'center', letter_spacing: 1, font_style: 'italic', text: encode(body) },
+                    overlay: { font_family: 'Roboto Mono', font_size: 60, text_align: 'center', letter_spacing: 1, font_style: 'italic', text: encode(content) },
                     color: '#020202',
-                    width: 900,
+                    width: 950,
                     crop: 'fit',
-                    gravity: 'center',
+                    gravity: 'north', //'center',
+                    y: 300
                 },
                 {
-                    overlay: { font_family: 'Cinzel', font_size: 45, text_align: 'center', font_weight: 'normal', text: encode(footer) },
+                    overlay: { font_family: 'Cinzel', font_size: 50, text_align: 'center', font_weight: 'normal', text: encode(caption) },
                     color: '#070707',
                     gravity: 'south_east',
-                    width: 860,
+                    width: 900,
                     crop: 'fit',
                     x: 100,
                     y: 100,
                 },
             ],
-        })
+        }))
     }
 }
 

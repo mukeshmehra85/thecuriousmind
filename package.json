@@ -4,9 +4,10 @@
   "description": "",
   "main": "src/index.ts",
   "scripts": {
-    "dev": "tsx watch src/index.js",
+    "dev": "tsx watch src/index.ts",
+    "runtest": "tsx src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js",
+    "start": "npx tsx src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -17,8 +18,15 @@
     "@types/node": "^26.6.6",
     "cloudinary": "^2.11.0",
     "dotenv": "^18.0.10",
+    "firebase-admin": "^14.5.1",
+    "googleapis": "^190.0.0",
     "libsodium-wrappers": "^0.8.4",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@openrouter/sdk": "^1.5.145",
+    "openai": "^7.65.0",
+    "zod": "^4.6.7"
   }
 }
