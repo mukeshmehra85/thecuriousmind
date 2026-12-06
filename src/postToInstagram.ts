@@ -9,7 +9,7 @@ interface InstagramApiResponse {
     };
 }
 const {
-    IG_USER_ID = process.env.IG_APP_ID,
+    IG_USER_ID = 17841424645007569,
     IG_ACCESS_TOKEN = "EAAjbi0NjcqoBTMTyYjgI5wqYpU7MA137G63vKygYeGPF12XQZBm4hUyrk0NedtY1gcZBAXvZBZCaTeTTIV1PhU9nRZAcA6mNM25f8zwCqF0CZCdZBayZAuktbvSmORaxpkTtKPtNh6h2RMAcoLcHWf7OMdqqAdHZCuEgV1j22ZCMQZBMcBIWD5AY5EkdKukZBYsGidWHxqxjizt5Mb2bOZAOaXhAaKTy3ivrx67agatZBRX4jkVchy6ZB0DiAZDZD",
     igUserId = IG_USER_ID as string,
 } = process.env;
