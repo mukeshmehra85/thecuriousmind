@@ -18,7 +18,7 @@ export class ImageWithText {
         //Merriweather  Roboto Mono Cinzel
         return Promise.resolve(cloudinary.url(CLOUDINARY_BG_ID, {
             CLOUDINARY_URL: CLOUDINARY_URL,
-            cloud_name: CLOUDINARY_CLOUD_NAME,
+            cloud_name: "y5joy12o",
             secure: true,
             transformation: [
                 {
