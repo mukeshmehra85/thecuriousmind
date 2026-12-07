@@ -9,9 +9,8 @@ interface InstagramApiResponse {
     };
 }
 const {
-    IG_USER_ID = process.env.IG_APP_ID,
-    IG_ACCESS_TOKEN = "EAAjbi0NjcqoBTMTyYjgI5wqYpU7MA137G63vKygYeGPF12XQZBm4hUyrk0NedtY1gcZBAXvZBZCaTeTTIV1PhU9nRZAcA6mNM25f8zwCqF0CZCdZBayZAuktbvSmORaxpkTtKPtNh6h2RMAcoLcHWf7OMdqqAdHZCuEgV1j22ZCMQZBMcBIWD5AY5EkdKukZBYsGidWHxqxjizt5Mb2bOZAOaXhAaKTy3ivrx67agatZBRX4jkVchy6ZB0DiAZDZD",
-    igUserId = IG_USER_ID as string,
+    igUserId = process.env.IG_APP_ID,
+    IG_ACCESS_TOKEN = process.env.IG_ACCESS_TOKEN,
 } = process.env;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const GRAPH_VERSION = 'v27.0';
@@ -91,19 +90,13 @@ export class PostToInstagram {
 }
 
 
-
+/*
 // Example usage:
-/*async function run() {
-    const IG_USER_ID = process.env.IG_APP_ID;
-    const IG_ACCESS_TOKEN = process.env.IG_ACCES_TOKEN//"EAAjbi0NjcqoBTG0iASpGO3UG9FziQbykHOlxueTNlDdfFRYdtmtjbd06sqygPTwgZC56HkKwjjcdz7nRCmqmDQ8dOI7l5sENUO5QVn9yf8lu06PPhSAam1gXsEncZBtSPPD2WS5a3GgHZC61cSVafF7cyHQ38iwg5ZALSw7xrmsAHQ8LJBtV4uMZCt3sVZAsECb5PE5wkWOTCPdF5WnTdcasQZBaejq7HqfciUdf6iK593MeY7zdAZDZD
-    const igUserId = IG_USER_ID as string;
-    const accessToken = IG_ACCESS_TOKEN as string;
+async function run() {
     const imageURL = "https://res.cloudinary.com/y5joy12o/image/upload/co_rgb:f38969,g_north,l_text:Montserrat_50_bold_letter_spacing_2:Why%2520is%2520it%2520easier%2520to%2520give%2520advice%2520than%2520to%2520follow%2520it%253F,w_860,y_180/c_fit,co_rgb:D6B875,g_center,l_text:Roboto%20Mono_55_italic_center_letter_spacing_4:Seeing%2520someone%2520else's%2520situation%2520from%2520a%2520distance%2520can%2520make%2520it%2520easier%2520to%2520identify%2520options.%2520When%2520it's%2520our%2520own%2520problem%252C%2520emotions%2520and%2520personal%2520stakes%2520can%2520cloud%2520our%2520judgement.,w_860/co_rgb:ffffff,g_south_east,l_text:Montserrat_48_bold:Are%2520you%2520better%2520at%2520solving%2520other%2520people's%2520problems%2520or%2520your%2520own%253F,w_860,x_100,y_100/template_2?_a=BAMAROZY0"
     try {
         const postToIG = new PostToInstagram();
         const mediaId = await postToIG.publishSingleImage(
-            igUserId,
-            accessToken,
             imageURL,
             'Posted automatically via TypeScript! 🚀 #coding',
             'Descriptive alt text for accessibility'
@@ -114,9 +107,8 @@ export class PostToInstagram {
     }
 }
 
-//run();*/
-
-
+run();
+*/
 
 
 
