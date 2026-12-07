@@ -9,7 +9,7 @@ interface InstagramApiResponse {
     };
 }
 const {
-    igUserId = process.env.IG_APP_ID|17841424645007569,
+    igUserId = 17841424645007569,
     IG_ACCESS_TOKEN = process.env.IG_ACCESS_TOKEN,
 } = process.env;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
