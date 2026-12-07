@@ -15,12 +15,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24.x'
           cache: 'npm'
 
       - name: Install dependencies
@@ -29,9 +29,12 @@ jobs:
       - name: Run TypeScript upload script
         env:
           # Map your GitHub Secrets to environment variables used in your code
-          IG_USERNAME: ${{ secrets.IG_USERNAME }}
-          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          #IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          #IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
           # Or if using the official Instagram Graph API:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          
         run: npm start
