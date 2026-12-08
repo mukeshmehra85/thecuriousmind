@@ -25,9 +25,7 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-      - name: build
-        run: 'npm run build'
-      - name: Run TypeScript upload script
+
         env:
           # Map your GitHub Secrets to environment variables used in your code
           #IG_USERNAME: ${{ secrets.IG_USERNAME }}
@@ -37,5 +35,10 @@ jobs:
           IG_APP_ID: ${{ secrets.IG_APP_ID }}
           CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          
+      - name: build
+        run: 'npm run build'
+      - name: Run TypeScript upload script
+        
           
         run: npm start
