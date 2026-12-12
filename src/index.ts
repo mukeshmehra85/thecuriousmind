@@ -1,26 +1,19 @@
-import { ImageWithText } from './imageWithText.js';
 import { PostToInstagram } from './postToInstagram.js';
-import { getSingleQuote } from './firebase/connect.js';
-import { approveQuote } from './firebase/connect.js';
-import type { GeneratedContent } from './types/content/types.js';
-
+import { updateQuote, listQuotes } from './supabase/index.js';
 export async function main() {
-    const imgWithText = new ImageWithText();
     const postToIG = new PostToInstagram();
-    const quoteData = await getSingleQuote() as GeneratedContent | null;
-
+    const quotes = await listQuotes({ status: 'pending', limit: 1 });
+    const quoteData = quotes.length > 0 ? quotes[0] : null;
     if (!quoteData) {
         console.error('No valid quote data found.');
         return;
     }
-
-    const imgURL = await imgWithText.buildCloudinaryUrl(quoteData.title, quoteData.content, quoteData.caption);
-    console.log('Generated Image URL:', imgURL);
-    postToIG.publishSingleImage(imgURL, `Follow to see more content like this! ${quoteData.hashtags.join(' ')}`, quoteData.title)
+    console.log('Quote fetched', quoteData);
+    postToIG.publishSingleImage(quoteData.url, `Follow to see more content like this! ${quoteData.hashtags.join(' ')}`, quoteData.title)
         .then((result) => {
             console.log('Image published to Instagram:', result);
             // After successful posting, approve the quote in Firebase
-            approveQuote(quoteData.id)
+            updateQuote(quoteData.id, { status: "posted" })
                 .then((approvalResult) => {
                     console.log('Quote approved in Firebase:', approvalResult);
                 })
