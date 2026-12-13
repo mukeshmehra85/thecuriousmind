@@ -46,6 +46,18 @@ jobs:
           node-version: '24.x'
           cache: 'npm'
 
+      - name: Verify required secrets are set
+        run: |
+          missing=""
+          for v in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY IG_ACCESS_TOKEN IG_USER_ID; do
+            if [ -z "${!v}" ]; then missing="$missing $v"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing GitHub secrets:$missing — add them in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "Required secrets present."
+
       - name: Install dependencies
         run: npm ci
 
