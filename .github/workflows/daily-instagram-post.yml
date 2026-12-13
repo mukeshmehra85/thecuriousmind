@@ -35,8 +35,9 @@ jobs:
           IG_APP_ID: ${{ secrets.IG_APP_ID }}
           CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY}}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL}}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_URL }}
       - name: build
         run: 'npm run build'
       - name: Run TypeScript upload script
