@@ -1,24 +1,47 @@
-name: Daily Instagram Upload
+﻿name: Daily Instagram Post
 
 on:
   schedule:
-    # Runs every day at 09:00 UTC (14:30 IST)
-    # Adjust the cron expression using standard UTC time: "minute hour * * *"
+    # GitHub Actions cron is always UTC.
+    # 02:30 UTC = 08:00 AM IST (Asia/Kolkata, UTC+5:30), every day.
     - cron: '30 2 * * *'
-  
-  # Allows you to trigger the workflow manually from the GitHub Actions tab for testing
+
+  # Allows manual runs from the Actions tab (Run workflow button) for testing.
   workflow_dispatch:
+
+# Prevent two runs from posting at the same time.
+concurrency:
+  group: daily-instagram-post
+  cancel-in-progress: false
 
 jobs:
   upload:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Job-level env: available to every step, including `npm start`.
+    # (Previously these were only on the install step, so the run step
+    #  received no secrets and would fail.)
+    # Add these in repo Settings > Secrets and variables > Actions.
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_APP_ID: ${{ secrets.IG_APP_ID }}
+      CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_BG_ID: ${{ secrets.CLOUDINARY_BG_ID }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: '24.x'
           cache: 'npm'
@@ -26,21 +49,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-        env:
-          # Map your GitHub Secrets to environment variables used in your code
-          #IG_USERNAME: ${{ secrets.IG_USERNAME }}
-          #IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
-          # Or if using the official Instagram Graph API:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_APP_ID: ${{ secrets.IG_APP_ID }}
-          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
-          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_URL }}
-      - name: build
-        run: 'npm run build'
-      - name: Run TypeScript upload script
-        
-          
+      - name: Build
+        run: npm run build
+
+      - name: Run daily post script
         run: npm start
