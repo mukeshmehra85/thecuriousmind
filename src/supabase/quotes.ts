@@ -100,8 +100,6 @@ export async function updateQuote(id: string, patch: Partial<QuoteInput>): Promi
     return null;
   }
 
-  const payload = quotePayloadSchema.parse({ ...existing, ...patch });
-
   const { data, error } = await supabase
     .from(TABLE)
     .update({ ...patch })
