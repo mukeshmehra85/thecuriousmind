@@ -104,7 +104,7 @@ export async function updateQuote(id: string, patch: Partial<QuoteInput>): Promi
 
   const { data, error } = await supabase
     .from(TABLE)
-    .update({ patch })
+    .update({ ...patch })
     .eq('id', id)
     .select()
     .single<QuoteRecord>();
