@@ -33,7 +33,7 @@ export async function getQuoteById(id: string): Promise<Quote | null> {
     .from(TABLE)
     .select()
     .eq('id', id)
-    .maybeSingle<QuoteRecord>();
+    .single<QuoteRecord>();
 
   if (error) {
     throw new Error(`Failed to fetch quote ${id}: ${error.message}`);
@@ -100,9 +100,15 @@ export async function updateQuote(id: string, patch: Partial<QuoteInput>): Promi
     return null;
   }
 
+  // Only update specific fields instead of the entire object
+  const updateData = {
+    status: patch.status,
+    updated_at: new Date().toISOString()
+  };
+
   const { data, error } = await supabase
     .from(TABLE)
-    .update({ ...patch })
+    .update(updateData)
     .eq('id', id)
     .select()
     .single<QuoteRecord>();
