@@ -30,6 +30,7 @@ export type QuoteInput = z.input<typeof quotePayloadSchema>;
 export interface QuoteRecord {
   id: string;
   payload: QuotePayload;
+  status: string;
   created_at: string;
   updated_at: string;
 }
@@ -54,7 +55,7 @@ export function toQuote(record: QuoteRecord): Quote {
     body: record.payload.body,
     caption: record.payload.caption,
     hashtags: record.payload.hashtags,
-    status: record.payload.status,
+    status: record.status,
     url: record.payload.url,
     created_at: record.created_at,
     updated_at: record.updated_at,

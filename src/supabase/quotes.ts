@@ -100,18 +100,17 @@ export async function updateQuote(id: string, patch: Partial<QuoteInput>): Promi
     return null;
   }
 
-  // Only update specific fields instead of the entire object
+  //Only update specific fields instead of the entire object
   const updateData = {
     status: patch.status,
     updated_at: new Date().toISOString()
   };
 
-  const { data, error } = await supabase
-    .from(TABLE)
+  const { data, error } = await supabase.from(TABLE)
     .update(updateData)
     .eq('id', id)
     .select()
-    .single<QuoteRecord>();
+    .single();
 
   if (error) {
     throw new Error(`Failed to update quote ${id}: ${error.message}`);

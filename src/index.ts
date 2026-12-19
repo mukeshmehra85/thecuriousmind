@@ -21,7 +21,7 @@ export async function main() {
 }
 
 async function updateQuoteStatus(id: string) {
-    updateQuote(id, { status: "pending" })
+    updateQuote(id, { status: "posted" })
         .then((approvalResult) => {
             console.log('Quote status updated in Database:', approvalResult);
         })
@@ -29,8 +29,10 @@ async function updateQuoteStatus(id: string) {
             console.error('Error updating quote in Database:', error);
         });
 }
-
-//updateQuoteStatus("050cea2b-5cbc-482a-812f-4e351ed9f9a7");
+// updateQuoteStatus("00eee846-0490-4030-b717-c1625d6b3215").catch((error) => {
+//     console.error('Error in main execution:', error);
+//     process.exitCode = 1;
+// });
 
 main().catch((error) => {
     console.error('Error in main execution:', error);
