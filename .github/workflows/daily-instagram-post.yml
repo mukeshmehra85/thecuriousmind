@@ -47,7 +47,7 @@ jobs:
       - name: Verify required secrets are set
         run: |
           missing=""
-          for v in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY IG_ACCESS_TOKEN IG_USER_ID; do
+          for v in SUPABASE_URL SUPABASE_SECRET_KEY IG_ACCESS_TOKEN IG_USER_ID; do
             if [ -z "${!v}" ]; then missing="$missing $v"; fi
           done
           if [ -n "$missing" ]; then
