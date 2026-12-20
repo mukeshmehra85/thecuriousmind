@@ -3,8 +3,10 @@ export {
   createQuote,
   getQuoteById,
   getPendingQuote,
+  getNextPendingQuote,
   listQuotes,
   updateQuote,
+  moveToPostedTable,
   deleteQuote,
   type ListQuotesOptions,
 } from './quotes.js';

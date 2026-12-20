@@ -1,9 +1,8 @@
 import { PostToInstagram } from './postToInstagram.js';
-import { updateQuote, listQuotes } from './supabase/index.js';
+import { updateQuote, getNextPendingQuote, moveToPostedTable } from './supabase/index.js';
 export async function main() {
     const postToIG = new PostToInstagram();
-    const quotes = await listQuotes({ status: 'pending', limit: 1 });
-    const quoteData = quotes.length > 0 ? quotes[0] : null;
+    const quoteData = await getNextPendingQuote();
     if (!quoteData) {
         console.error('No valid quote data found.');
         return;
@@ -29,6 +28,15 @@ async function updateQuoteStatus(id: string) {
             console.error('Error updating quote in Database:', error);
         });
 }
+
+async function moveQuoteToPostedTable(id: string) {
+    moveToPostedTable(id);
+}
+
+// moveQuoteToPostedTable("09b5f630-9969-4b1f-a6cc-a040b06e11c7").catch((error) => {
+//     console.error('Error in main execution:', error);
+//     process.exitCode = 1;
+// });
 // updateQuoteStatus("00eee846-0490-4030-b717-c1625d6b3215").catch((error) => {
 //     console.error('Error in main execution:', error);
 //     process.exitCode = 1;

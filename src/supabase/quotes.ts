@@ -4,6 +4,7 @@ import {
   toQuote,
   type Quote,
   type QuoteInput,
+  type QuotePayload,
   type QuoteRecord,
 } from './types.js';
 
@@ -54,6 +55,63 @@ export async function getPendingQuote(): Promise<Quote | null> {
     throw new Error(`Failed to fetch pending quote : ${error.message}`);
   }
   return data ? toQuote(data) : null;
+}
+
+/** Calls the `get_next_pending_quote` RPC: newest pending quote, or null when none exist. */
+export async function getNextPendingQuote(): Promise<Quote | null> {
+  const supabase = getSupabaseClient();
+
+  const { data, error } = await supabase
+    .rpc('get_next_pending_quote')
+    .maybeSingle<QuoteRecord>();
+
+  if (error) {
+    throw new Error(`Failed to fetch next pending quote: ${error.message}`);
+  }
+  return data ? toQuote(data) : null;
+}
+
+//Move to posted_quotes table
+export async function moveToPostedTable(id: string) {
+  try {
+    const supabase = getSupabaseClient();
+    let { data, error } = await supabase
+      .from(TABLE)
+      .select('payload')
+      .eq('id', id).single<QuoteRecord>(); // Optional filter
+
+    if (data) {
+      const payload: QuotePayload = data.payload;
+      const quoteData = { title: payload.title, url: payload.url, body: payload.body, caption: payload.caption }
+      insertIntoPostQuotes(id, quoteData).then((result) => {
+        console.log("Moved Succesfully! Now Deleting the quote", result)
+        deleteQuote(id).then((result) => {
+          console.log(result);
+        }, consoleError);
+      })
+    }
+    if (error) {
+      throw new Error(`Failed to fetch next pending quote: ${error.message}`);
+    }
+  } catch {
+    throw new Error(`Failed to Move`);
+  }
+}
+
+function consoleError(error: Error) {
+  console.log("Error occurred!", error)
+}
+
+export async function insertIntoPostQuotes(id: string, payload: QuoteInput) {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('posted_quotes')
+    .insert({ payload: payload, id: id })
+    .select();
+  console.log(data)
+  if (error) {
+    throw new Error(`Failed to insert pending quote: ${error.message}`);
+  }
 }
 
 export interface ListQuotesOptions {
