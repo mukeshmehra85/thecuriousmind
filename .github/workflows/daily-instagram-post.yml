@@ -4,7 +4,7 @@ on:
   schedule:
     # GitHub Actions cron is always UTC.
     # 13:30 UTC = 07:00 PM IST (Asia/Kolkata, UTC+5:30), every day.
-    - cron: '30 13 * * *'
+    - cron: '30 7 * * *'
   # Allows manual runs from the Actions tab (Run workflow button) for testing.
   workflow_dispatch:
 
