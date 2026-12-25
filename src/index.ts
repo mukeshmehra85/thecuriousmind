@@ -8,7 +8,7 @@ export async function main() {
         return;
     }
     console.log('Quote fetched', quoteData);
-    postToIG.publishSingleImage(quoteData.url, `Follow to see more content like this! ${quoteData.hashtags.join(' ')}`, quoteData.title)
+    postToIG.publishSingleImage(quoteData.url, `Follow to see more content like this! ${quoteData.hashtags.join(' #')}`, quoteData.title)
         .then((result) => {
             console.log('Image published to Instagram:', result);
             // After successful posting, approve the quote in Firebase
