@@ -84,9 +84,9 @@ export async function moveToPostedTable(id: string) {
       const payload: QuotePayload = data.payload;
       const quoteData = { title: payload.title, url: payload.url, body: payload.body, caption: payload.caption }
       insertIntoPostQuotes(id, quoteData).then((result) => {
-        console.log("Moved Succesfully! Now Deleting the quote", result)
+        console.log("Moved Succesfully! Now Deleting the quote")
         deleteQuote(id).then((result) => {
-          console.log(result);
+          console.log("Deleted the quote", result)
         }, consoleError);
       })
     }
